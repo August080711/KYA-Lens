@@ -21,9 +21,10 @@ sessions; see `kya_bank/README.md`.
 
 ```
 kya_bank/   Flask mock bank + passive tracker + self-test + export tool
-docs/       Competition abstract, architecture diagram, desktop-agent
-            prompts, collection-day checklist, and a blank consent-form
-            template (for anyone replicating this study)
+docs/       Competition abstract, desktop-agent prompts and
+            collection-day checklist. (The architecture diagram and blank
+            consent-form template are binary files and are not in this
+            repository.)
 ```
 
 ## Data and privacy
@@ -32,8 +33,8 @@ docs/       Competition abstract, architecture diagram, desktop-agent
   `kya_bank/README.md` section 4 for exactly what the tracker records.
 - The `data/` folder it creates at runtime (sessions, admin token, IP salt)
   is git-ignored and was never part of this repository.
-- `docs/KYA_consent_form_blank_v2.docx` is an unsigned template, included so
-  the consent process is reproducible. No participant ever appears in it.
+- The blank consent-form template used for the study was an unsigned
+  document; no participant ever appears in it, and it is not included here.
 
 ## License
 

@@ -89,7 +89,7 @@ Output: `sessions.jsonl` (one session per line: `session_id`, `device`, time-ord
 Admin page → *Withdraw a participant* → enter the code (e.g. `P07`). This deletes all of that
 person's sessions, events, requests and actions, **deletes every export folder written by `export.py`**,
 and appends a line to `data/withdrawals.csv`. Then re-export, and replace any copy made outside `data/`
-(USB backup, files already sent) by hand: the script cannot reach those. Consent form deadline: 10 December 2026.
+(USB backup, files already sent) by hand: the script cannot reach those.
 
 ## 6a. Fields that reveal how a session was collected (keep out of the detection model)
 
@@ -114,5 +114,6 @@ static/         tracker.js, style.css, images
 templates/      pages
 selftest.py     route-by-route test with a temporary database
 export.py       dataset export
+stats.py        aggregate-only collection summary (counts only, safe to share)
 data/           created at first run; never commit (see .gitignore)
 ```
