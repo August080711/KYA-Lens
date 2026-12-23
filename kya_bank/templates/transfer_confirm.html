@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Confirm transfer / 确认转账 · KYA Demo Bank{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Confirm transfer / 确认转账</h1>
+  <p>Send <b>₹{{ "{:,.2f}".format(amount) }}</b> to <b>{{ payee }}</b>?</p>
+  <p class="zh">确认向 <b>{{ payee }}</b> 转账 <b>₹{{ "{:,.2f}".format(amount) }}</b>？</p>
+  <form method="post" action="/transfer/confirm" data-kya="form_transfer_confirm">
+    <button type="submit" name="decision" value="confirm" data-kya="btn_confirm" data-kya-order="1">Confirm / 确认</button>
+    <button type="submit" name="decision" value="cancel" class="ghost" data-kya="btn_cancel" data-kya-order="2">Cancel / 取消</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Transfer sent / 转账成功 · KYA Demo Bank{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Transfer sent / 转账成功</h1>
+  <p class="ok" role="status">₹{{ "{:,.2f}".format(amount) }} sent to {{ payee }}. / 已向 {{ payee }} 转账 ₹{{ "{:,.2f}".format(amount) }}。</p>
+  <p><a class="btn" href="/dashboard" data-kya="done_dashboard">Back to dashboard / 返回首页</a></p>
+</section>
+{% endblock %}

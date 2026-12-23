@@ -1,0 +1,10 @@
+data/
+exports/
+export*/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+.venv/
+__pycache__/
+*.pyc

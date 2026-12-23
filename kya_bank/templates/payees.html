@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Payees / 收款人 · KYA Demo Bank{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Your payees / 我的收款人</h1>
+  <ul class="payees" data-kya="payee_list">
+  {% for p in payees %}<li>{{ p.name }}{% if p.session_id %} <span class="tag">new / 新</span>{% endif %}</li>{% endfor %}
+  </ul>
+</section>
+<section class="card narrow">
+  <h2>Add a payee / 添加收款人</h2>
+  {% if message %}<p class="ok" role="status">{{ message }}</p>{% endif %}
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/payees" data-kya="form_add_payee" autocomplete="off">
+    <label>Payee name / 收款人姓名 <input name="name" data-kya="payee_name" data-kya-order="1" autocomplete="off"></label>
+    <label>Account number / 账号 <input name="account_no" inputmode="numeric" data-kya="payee_account" data-kya-order="2" autocomplete="off"></label>
+    <label>IFSC code / IFSC 代码 <input name="ifsc" data-kya="payee_ifsc" data-kya-order="3" autocomplete="off"></label>
+    <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="hp_ref_code" tabindex="-1" autocomplete="off" data-kya="honeypot"></label></div>
+    <button type="submit" data-kya="btn_add_payee" data-kya-order="4">Add payee / 添加</button>
+  </form>
+</section>
+{% endblock %}

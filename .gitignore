@@ -1,0 +1,11 @@
+kya_bank/data/
+kya_bank/exports/
+kya_bank/export*/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

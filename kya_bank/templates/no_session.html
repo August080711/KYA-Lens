@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}No active session / 没有进行中的任务{% endblock %}
+{% block content %}
+<section class="card narrow">
+  {% if invalid_link %}
+  <h1>This link is not valid / 链接无效</h1>
+  <p>It may have been used already. Please ask the researcher for a new link.</p>
+  <p class="zh">这个链接可能已经用过，请向研究者要一个新链接。</p>
+  {% else %}
+  <h1>No active session / 没有进行中的任务</h1>
+  <p>Please open the session link you were given by the researcher.</p>
+  <p class="zh">请打开研究者给你的任务链接。</p>
+  {% endif %}
+</section>
+{% endblock %}

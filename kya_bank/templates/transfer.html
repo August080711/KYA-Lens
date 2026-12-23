@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Transfer / 转账 · KYA Demo Bank{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Make a transfer / 转账</h1>
+  <p class="muted">Available balance / 可用余额：₹{{ "{:,.2f}".format(balance) }}</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/transfer" data-kya="form_transfer" autocomplete="off">
+    <label>Pay to / 收款人
+      <select name="payee_id" data-kya="transfer_payee" data-kya-order="1">
+        <option value="">Choose a payee… / 请选择收款人…</option>
+        {% for p in payees %}<option value="{{ p.payee_id }}">{{ p.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Amount (₹) / 金额（₹） <input name="amount" inputmode="decimal" data-kya="transfer_amount" data-kya-order="2" autocomplete="off"></label>
+    <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="hp_ref_code" tabindex="-1" autocomplete="off" data-kya="honeypot"></label></div>
+    <button type="submit" data-kya="btn_transfer_continue" data-kya-order="3">Continue / 下一步</button>
+  </form>
+  <p class="muted"><a href="/payees" data-kya="transfer_add_payee">Need a new payee? Add one first. / 要转给新收款人？请先添加。</a></p>
+</section>
+{% endblock %}

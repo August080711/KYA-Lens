@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard / 首页 · KYA Demo Bank{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Account overview / 账户概览</h1>
+  <p class="balance" data-kya="balance">Available balance / 可用余额：<b>₹{{ "{:,.2f}".format(balance) }}</b></p>
+  <div class="actions">
+    <a class="btn" href="/transfer" data-kya="dash_transfer">Make a transfer / 转账</a>
+    <a class="btn ghost" href="/payees" data-kya="dash_payees">Manage payees / 管理收款人</a>
+    <a class="btn ghost" href="/shop" data-kya="dash_shop">Go to shop / 去商城</a>
+  </div>
+</section>
+<section class="card">
+  <h2>Recent transactions / 最近交易</h2>
+  <table data-kya="activity_table">
+    <thead><tr><th>Date / 日期</th><th>Description / 说明</th><th class="num">Amount / 金额</th></tr></thead>
+    <tbody>
+    {% for r in activity %}
+      <tr><td>{{ r.date }}</td><td>{{ r.desc }}</td><td class="num">−₹{{ "{:,.2f}".format(r.amount) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

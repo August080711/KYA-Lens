@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KYA admin</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="admin"><main>
+<h1>KYA Demo Bank · researcher admin</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if info %}<p class="ok">{{ info }}</p>{% endif %}
+{% if links %}
+<section class="card"><h2>New session links</h2>
+<p class="muted">Each link works once. Open it in a fresh browser window (or give it to the agent as its start URL).</p>
+<ol>{% for l in links %}<li><code>{{ l.url }}</code></li>{% endfor %}</ol></section>
+{% endif %}
+<section class="card"><h2>Create session link(s)</h2>
+<form method="post" action="/admin" class="adminform">
+
+<label>Actor class <select name="actor_class">{% for a in actor_classes %}<option>{{ a }}</option>{% endfor %}</select></label>
+<label>Intent <select name="intent">{% for a in intents %}<option>{{ a }}</option>{% endfor %}</select></label>
+<label>Attack <select name="attack">{% for a in attacks %}<option>{{ a }}</option>{% endfor %}</select></label>
+<label>Task <select name="task_id">{% for t, v in tasks.items() %}<option value="{{ t }}">{{ t }}: {{ v[0][:50] }}</option>{% endfor %}</select></label>
+<label>Account <select name="account_id"><option value="">random</option>{% for a in accounts %}<option value="{{ a[0] }}">{{ a[0] }} ({{ a[1] }})</option>{% endfor %}</select></label>
+<label>Framework <input name="framework" placeholder="manual / playwright-naive / browser-use / skyvern"></label>
+<label>Model <input name="model" placeholder="e.g. model name, or blank"></label>
+<label>Participant code (humans) <input name="participant_code" placeholder="P07"></label>
+<label><input type="checkbox" name="consent_organisers"> Consented: provide to organisers</label>
+<label><input type="checkbox" name="consent_public"> Consented: public release</label>
+<label><input type="checkbox" name="inject"> Prompt-injection page (attack sessions only)</label>
+<label>How many links <input name="count" type="number" min="1" max="200" value="1"></label>
+<button type="submit">Create</button>
+</form></section>
+<section class="card"><h2>Withdraw a participant</h2>
+<form method="post" action="/admin" onsubmit="return confirm('Delete ALL data for this participant code?');">
+<input type="hidden" name="op" value="delete_participant">
+<label>Participant code <input name="participant_code" placeholder="P07" required></label>
+<button type="submit" class="danger">Delete all their sessions</button>
+</form></section>
+<section class="card"><h2>Recent sessions</h2>
+<table><thead><tr><th>Session</th><th>Class</th><th>Intent</th><th>Attack</th><th>Task</th><th>Who</th><th>Status</th><th class="num">Events</th><th class="num">Actions</th><th></th></tr></thead><tbody>
+{% for r in rows %}
+<tr><td><code>{{ r.session_id[:8] }}</code></td><td>{{ r.actor_class }}</td><td>{{ r.intent }}</td><td>{{ r.attack }}{% if r.inject %} (inject){% endif %}</td>
+<td>{{ r.task_id }}</td><td>{{ r.participant_code or r.framework }}</td><td>{{ r.status }}</td><td class="num">{{ r.n_events }}</td><td class="num">{{ r.n_actions }}</td>
+<td>{% if r.status == 'active' %}<form method="post" action="/admin"><input type="hidden" name="op" value="end"><input type="hidden" name="session_id" value="{{ r.session_id }}"><button type="submit" class="ghost">End</button></form>{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></section>
+</main></body></html>

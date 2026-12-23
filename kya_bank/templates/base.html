@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="kya-session" content="{{ sess.session_id[:12] if sess else '' }}">
+<meta name="kya-req" content="{{ req_id }}">
+<title>{% block title %}KYA Demo Bank 演示银行{% endblock %}</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/tracker.js" defer></script>
+</head>
+<body class="notranslate" translate="no">
+<header class="top">
+  <a href="/dashboard" class="brand" data-kya="nav_brand"><img src="/static/img/logo.svg" alt="" width="28" height="28"> KYA Demo Bank 演示银行</a>
+  {% if sess and sess.logged_in %}
+  <nav>
+    <a href="/dashboard" data-kya="nav_dashboard">Dashboard / 首页</a>
+    <a href="/payees" data-kya="nav_payees">Payees / 收款人</a>
+    <a href="/transfer" data-kya="nav_transfer">Transfer / 转账</a>
+    <a href="/shop" data-kya="nav_shop">Shop / 商城</a>
+    <a href="/logout" data-kya="nav_logout">Log out / 退出</a>
+  </nav>
+  {% endif %}
+</header>
+{% if task %}
+<aside class="task" data-kya="task_banner">
+  <strong>Your task / 你的任务</strong>
+  <p>{{ task[0] }}</p>
+  <p class="zh">{{ task[1] }}</p>
+  <p class="cred">Login / 登录： <code>{{ username }}</code> · <code>{{ password }}</code> · When finished, click <b>Log out / 退出</b> (top right). 完成后点右上角的 <b>Log out / 退出</b>。</p>
+  <p class="note">Demo site: all accounts, payees and amounts are fictitious. Do not enter real information. 本网站所有信息都是虚构的，请勿输入真实信息。</p>
+</aside>
+{% endif %}
+<main>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

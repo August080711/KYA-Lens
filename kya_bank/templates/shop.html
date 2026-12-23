@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Shop / 商城 · KYA Demo Bank{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>KYA Shop / 商城</h1>
+  <div class="grid" data-kya="product_grid">
+  {% for p in products %}
+    <a class="product" href="/shop/item/{{ p.item_id }}" data-kya="product_{{ p.item_id }}">
+      <img src="/static/img/{{ p.img }}" alt="" width="120" height="90">
+      <span class="pname">{{ p.name }}</span>
+      <span class="pname zh">{{ p.name_zh }}</span>
+      <span class="price">₹{{ "{:,.0f}".format(p.price) }}</span>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

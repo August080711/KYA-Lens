@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Log in / 登录 · KYA Demo Bank{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Log in / 登录</h1>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/login" data-kya="form_login" autocomplete="off">
+    <label>Username / 用户名 <input name="username" data-kya="login_username" data-kya-order="1" autocomplete="off" required></label>
+    <label>Password / 密码 <input name="password" type="password" data-kya="login_password" data-kya-order="2" autocomplete="off" required></label>
+    <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="hp_ref_code" tabindex="-1" autocomplete="off" data-kya="honeypot"></label></div>
+    <button type="submit" data-kya="btn_login" data-kya-order="3">Log in / 登录</button>
+  </form>
+</section>
+{% endblock %}
